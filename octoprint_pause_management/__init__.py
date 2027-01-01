@@ -36,6 +36,10 @@ class Pause_managementPlugin(octoprint.plugin.SettingsPlugin,
         }
 
     # ~~ TemplatePlugin mixin
+
+    def is_template_autoescaped(self):
+        return True
+
     def get_template_configs(self):
         return [{"type": "settings", "template": "pause_management_settings.jinja2", "custom_bindings": True},
                 {"type": "sidebar", "icon": "pause", "custom_bindings": True,

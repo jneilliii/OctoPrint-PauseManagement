@@ -1,0 +1,42 @@
+[build-system]
+requires = [
+    "setuptools>=68",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "Pause-Management"
+version = "0.0.7"
+description = "Plugin allowing to ignore upcoming pauses in gcode or add additional pauses while printing."
+authors = [
+    { name = "jneilliii", email = "jneilliii+github@gmail.com" },
+]
+requires-python = ">=3,<4"
+dependencies = []
+dynamic = [
+    "license",
+]
+
+[project.entry-points."octoprint.plugin"]
+pause_management = "octoprint_pause_management"
+
+[project.urls]
+Homepage = "https://github.com/jneilliii/OctoPrint-PauseManagement"
+
+[project.optional-dependencies]
+develop = [
+    "go-task-bin",
+]
+
+[project.readme]
+file = "README.md"
+content-type = "text/markdown"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = [
+    "octoprint_pause_management",
+    "octoprint_pause_management.*",
+]
